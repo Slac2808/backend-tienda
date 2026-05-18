@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LionShop - Pago</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <style>
+        .payment-container {
+            display: flex;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        /* FORM */
+        .form-section {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .form-section .logo {
+            margin-bottom: 25px;
+            color: #1f3c88;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .form-section label {
+            font-size: 13px;
+            color: #555;
+            font-weight: bold;
+            display: block;
+        }
+
+        .form-section input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .field {
+            flex: 1;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 15px;
+            background: #1f66ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: #174dcc;
+        }
+
+        /* TARJETA */
+        .card-section {
+            width: 350px;
+            background: #f5f7fb;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1f3c88, #1f66ff);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .chip {
+            width: 40px;
+            height: 30px;
+            background: #ffd700;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .wifi {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-left-color: transparent;
+            transform: rotate(-45deg);
+        }
+
+        .card .name {
+            font-size: 14px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .card .number {
+            font-size: 18px;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .card .date {
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        /* RESUMEN */
+        .summary {
+            margin-top: auto;
+        }
+
+        .summary p {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary span {
+            color: gray;
+        }
+
+        .summary h3 {
+            margin-top: 20px;
+            font-size: 14px;
+            color: gray;
+        }
+
+        .summary h2 {
+            color: #1f66ff;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        @media screen and (max-width: 800px) {
+            .payment-container {
+                flex-direction: column;
+            }
+            .card-section {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <aside>
+            <button class="close-menu" id="close-menu">
+                <i class="bi bi-x"></i>
+            </button>
+            <header>
+                <h1 class="logo">LionShop</h1>
+            </header>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="boton-menu boton-volver" href="./carrito.html">
+                            <i class="bi bi-arrow-return-left"></i> Volver al carrito
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <main>
+            <div class="payment-container">
+                <!-- FORMULARIO -->
+                <div class="form-section">
+                    <h2 class="logo">💳 Pago Seguro</h2>
+
+                    <form id="pago-form">
+                        <div class="field">
+                            <label for="nombre">Nombre en la tarjeta</label>
+                            <input type="text" id="nombre" required placeholder="Juan Pérez">
+                        </div>
+
+                        <div class="field">
+                            <label for="tarjeta">Número de tarjeta</label>
+                            <input type="text" id="tarjeta" required placeholder="2412 - 7512 - 3412 - 3456" maxlength="19">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="vencimiento">Vencimiento</label>
+                                <input type="text" id="vencimiento" required placeholder="MM/AA" maxlength="5">
+                            </div>
+
+                            <div class="field">
+                                <label for="cvv">CVV</label>
+                                <input type="password" id="cvv" required placeholder="327" maxlength="3">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="pay-btn boton-pagar">Pagar Ahora</button>
+                    </form>
+                </div>
+
+                <!-- TARJETA -->
+                <div class="card-section">
+                    <div class="card">
+                        <div class="chip"></div>
+                        <div class="wifi"></div>
+
+                        <p class="name" id="card-name-display">Tu Nombre</p>
+                        <p class="number" id="card-number-display">•••• •••• •••• ••••</p>
+                        <p class="date" id="card-date-display">MM/AA</p>
+                    </div>
+
+                    <div class="summary">
+                        <h3>Total a Pagar</h3>
+                        <h2 id="total-pagar">$0.00</h2>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/accessibility.js"></script>
+    <script src="./js/pago.js"></script>
+</body>
+</html>

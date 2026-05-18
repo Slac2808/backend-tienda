@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CarpiShop</title>
+    <title>LionShop</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
     <link rel="stylesheet" href="./css/main.css">
@@ -13,56 +13,98 @@
 
     <div class="wrapper">
         <header class="header-mobile">
-            <h1 class="logo">Tienda NEG1</h1>
-            <button class="open-menu" id="open-menu">
-                <i class="bi bi-list"></i>
-            </button>
+            <h1 class="logo">LionShop</h1>
         </header>
-        <aside>
-            <button class="close-menu" id="close-menu">
-                <i class="bi bi-x"></i>
-            </button>
-            <header>
-                <h1 class="logo">Tienda NEG1</h1>
-            </header>
-            <nav>
-                <ul class="menu">
+
+        <main>
+            <!-- TOPBAR -->
+            <div class="topbar">
+                <input type="text" id="input-busqueda" placeholder="Buscar productos...">
+                <div class="icons">
+                    <span id="theme-toggle" style="cursor: pointer;" title="Cambiar tema">🌙</span>
+                    <span>🔔</span>
+                    <a href="./carrito.html" class="boton-carrito" style="text-decoration: none; color: inherit; margin-top: 0;">
+                        <span>🛒</span> <span id="numerito" class="numerito">0</span>
+                    </a>
+                    <!-- Accesibilidad -->
+                    <div class="a11y-wrapper">
+                        <button id="a11y-toggle" title="Opciones de Accesibilidad" aria-label="Accesibilidad">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 15.5A3.5 3.5 0 018.5 12 3.5 3.5 0 0112 8.5a3.5 3.5 0 013.5 3.5 3.5 3.5 0 01-3.5 3.5m7.43-2.92c.04-.36.07-.72.07-1.08s-.03-.71-.07-1.08l2.32-1.82c.21-.16.27-.46.13-.7l-2.2-3.81a.55.55 0 00-.67-.24l-2.74 1.1c-.57-.44-1.18-.81-1.86-1.08l-.42-2.9A.55.55 0 0014 2h-4a.55.55 0 00-.54.45l-.42 2.9c-.68.27-1.29.64-1.86 1.08L4.44 5.33a.54.54 0 00-.67.24L1.57 9.38c-.14.24-.08.54.13.7l2.32 1.82C4.03 12.29 4 12.64 4 13s.03.71.07 1.08L1.7 15.9c-.21.16-.27.46-.13.7l2.2 3.81c.13.24.43.32.67.24l2.74-1.1c.57.44 1.18.81 1.86 1.08l.42 2.9c.09.26.33.45.54.45h4c.27 0 .5-.19.54-.45l.42-2.9c.68-.27 1.29-.64 1.86-1.08l2.74 1.1c.25.08.54 0 .67-.24l2.2-3.81c.14-.24.08-.54-.13-.7l-2.32-1.82z"/>
+                            </svg>
+                        </button>
+                        <div id="a11y-panel" class="a11y-panel hidden">
+                            <p class="a11y-section-label">Tamaño de letra</p>
+                            <div class="a11y-row">
+                                <button id="a11y-font-down" title="Reducir texto">A-</button>
+                                <span id="a11y-font-label">100%</span>
+                                <button id="a11y-font-up" title="Aumentar texto">A+</button>
+                                <button id="a11y-font-reset" title="Restablecer">↺</button>
+                            </div>
+                            <p class="a11y-section-label">Modo de color</p>
+                            <div class="a11y-colors">
+                                <button class="a11y-color-btn" data-mode="normal">Normal</button>
+                                <button class="a11y-color-btn" data-mode="protanopia">Protanopia</button>
+                                <button class="a11y-color-btn" data-mode="deuteranopia">Deuteranopia</button>
+                                <button class="a11y-color-btn" data-mode="tritanopia">Tritanopia</button>
+                                <button class="a11y-color-btn" data-mode="grayscale">Sin color</button>
+                                <button class="a11y-color-btn" data-mode="high-contrast">Alto contraste</button>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="./img/slack-profile.jpg" alt="user" title="Perfil">
+                </div>
+            </div>
+
+            <!-- CATEGORIES HORIZONTAL -->
+            <nav class="categories-nav">
+                <ul class="menu-horizontal">
                     <li>
-                        <button id="todos" class="boton-menu boton-categoria active"><i class="bi bi-hand-index-thumb-fill"></i> Todos los productos</button>
+                        <button id="todos" class="boton-menu boton-categoria active">Todos</button>
                     </li>
                     <li>
-                        <button id="abrigos" class="boton-menu boton-categoria"><i class="bi bi-hand-index-thumb"></i> Utiles</button>
+                        <button id="utiles" class="boton-menu boton-categoria">Útiles</button>
                     </li>
                     <li>
-                        <button id="camisetas" class="boton-menu boton-categoria"><i class="bi bi-hand-index-thumb"></i> Material de Laboratorio</button>
+                        <button id="laboratorio" class="boton-menu boton-categoria">Laboratorio</button>
                     </li>
                     <li>
-                        <button id="pantalones" class="boton-menu boton-categoria"><i class="bi bi-hand-index-thumb"></i> Componentes</button>
+                        <button id="componentes" class="boton-menu boton-categoria">Componentes</button>
                     </li>
                     <li>
-                        <button id="pantalones" class="boton-menu boton-categoria"><i class="bi bi-hand-index-thumb"></i> Libros</button>
-                    </li>
-                    
-                    <li>
-                        <a class="boton-menu boton-carrito" href="./carrito.html">
-                            <i class="bi bi-cart-fill"></i> Carrito <span id="numerito" class="numerito">0</span>
-                        </a>
+                        <button id="libros" class="boton-menu boton-categoria">Libros</button>
                     </li>
                 </ul>
             </nav>
-            <footer>
-                <p class="texto-footer"></p>
-            </footer>
-        </aside>
-        <main>
-            <h2 class="titulo-principal" id="titulo-principal">Todos los productos</h2>
-            <div id="contenedor-productos" class="contenedor-productos">
-                <!-- Esto se va a rellenar con JS -->
+
+            <!-- BANNERS -->
+            <div class="banners">
+                <div class="banner big">
+                    <h1>BIG SALE!</h1>
+                    <p>Encuentra todo lo que necesitas para tu laboratorio</p>
+                    <button>Explorar</button>
+                </div>
+                <div class="banner small">
+                    <h3>Hasta <span>20%</span><br>de descuento</h3>
+                </div>
+                <div class="banner small">
+                    <h3>Libros Nuevos</h3>
+                    <button>Comprar ahora</button>
+                </div>
+            </div>
+
+            <div class="products-section">
+                <h2 class="titulo-principal" id="titulo-principal">Todos los productos</h2>
+                <div id="contenedor-productos" class="contenedor-productos">
+                    <!-- Esto se va a rellenar con JS -->
+                </div>
             </div>
         </main>
     </div>
-    
+
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="./js/accessibility.js"></script>
+    <script src="./js/theme.js"></script>
     <script src="./js/main.js"></script>
     <script src="./js/menu.js"></script>
 </body>

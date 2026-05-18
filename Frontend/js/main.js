@@ -1,6 +1,6 @@
 let productos = [];
 
-fetch("http://localhost:3000/productos")
+fetch("/productos")
     .then(response => response.json())
     .then(data => {
         productos = data;
@@ -12,10 +12,30 @@ const botonesCategorias = document.querySelectorAll(".boton-categoria");
 const tituloPrincipal = document.querySelector("#titulo-principal");
 let botonesAgregar = document.querySelectorAll(".producto-agregar");
 const numerito = document.querySelector("#numerito");
+const inputBusqueda = document.querySelector("#input-busqueda");
 
 botonesCategorias.forEach(boton => boton.addEventListener("click", () => {
     aside.classList.remove("aside-visible");
 }));
+
+// Lógica de Búsqueda
+inputBusqueda.addEventListener("input", (e) => {
+    const term = e.target.value.toLowerCase();
+    
+    // Filtrar por término de búsqueda
+    let productosFiltrados = productos.filter(p => {
+        const nombre = (p.titulo || p.nombre || "").toLowerCase();
+        return nombre.includes(term);
+    });
+
+    // Mantener el filtro de categoría activo si no es "todos"
+    const activeBtn = document.querySelector(".boton-categoria.active");
+    if (activeBtn && activeBtn.id !== "todos") {
+        productosFiltrados = productosFiltrados.filter(p => p.categoria.id === activeBtn.id);
+    }
+    
+    cargarProductos(productosFiltrados);
+});
 
 // 🔥 FUNCIÓN QUE FALTABA
 function cargarProductos(productosElegidos) {
@@ -31,6 +51,7 @@ function cargarProductos(productosElegidos) {
             <div class="producto-detalles">
                 <h3 class="producto-titulo">${producto.titulo}</h3>
                 <p class="producto-precio">$${producto.precio}</p>
+                <p class="producto-inventario" style="font-size: 0.9rem; margin-top: -0.5rem; color: #666; margin-bottom: 1rem;">Disponibles: ${producto.inventario}</p>
                 <button class="producto-agregar" id="${producto.id}">Agregar</button>
             </div>
         `;
@@ -41,7 +62,7 @@ function cargarProductos(productosElegidos) {
     actualizarBotonesAgregar();
 }
 
-// 🔥 FILTRO CORREGIDO (simple)
+// 🔥 FILTRO CORREGIDO (dinámico)
 botonesCategorias.forEach(boton => {
     boton.addEventListener("click", (e) => {
 
@@ -49,8 +70,9 @@ botonesCategorias.forEach(boton => {
         e.currentTarget.classList.add("active");
 
         if (e.currentTarget.id !== "todos") {
-            const productosFiltrados = productos.filter(p => p.categoria.nombre === "abrigos");
-            tituloPrincipal.innerText = "Categoría";
+            const categoriaBuscada = e.currentTarget.id;
+            const productosFiltrados = productos.filter(p => p.categoria.id === categoriaBuscada);
+            tituloPrincipal.innerText = e.currentTarget.innerText;
             cargarProductos(productosFiltrados);
         } else {
             tituloPrincipal.innerText = "Todos los productos";

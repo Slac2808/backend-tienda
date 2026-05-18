@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Tienda NEG1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Admin Panel</h2>
+
+            <nav>
+                <ul>
+                    <li class="active"><a href="#">Dashboard</a></li>
+                    <li><a href="index.html">Ir a la tienda</a></li>
+                </ul>
+            </nav>
+
+            <div class="bottom-menu">
+                <p>Configuración</p>
+                <p>Ayuda y Soporte</p>
+                <p>Cerrar Sesión</p>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header class="topbar">
+                <input type="text" id="admin-search" placeholder="Buscar producto...">
+                <div class="user">
+                    <span>🔔</span>
+                    <img src="https://i.pravatar.cc/40" alt="user">
+                </div>
+            </header>
+
+            <!-- Stats Section -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Total Pedidos</h3>
+                        <p id="total-pedidos">Cargando...</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>Ventas Totales</h3>
+                        <p id="total-ventas">Cargando...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Section -->
+            <section class="dashboard">
+                <div class="dashboard-header">
+                    <h1>Gestión de Inventario</h1>
+                    <div class="actions">
+                        <button onclick="cargarInventario()">↻ Recargar</button>
+                        <button class="primary" onclick="abrirModalProducto()">+ Nuevo Producto</button>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>💲 Precio Editable</th>
+                            <th>📦 Stock Disponible</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-tbody">
+                        <tr>
+                            <td colspan="5" style="text-align: center;">Cargando inventario...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Nuevo Producto -->
+    <div id="modal-producto" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2>Nuevo Producto</h2>
+                <span class="close" onclick="cerrarModalProducto()">&times;</span>
+            </div>
+            <form id="form-producto" onsubmit="crearProducto(event)">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" id="prod-nombre" required class="stock-input" style="width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label>Precio:</label>
+                    <input type="number" id="prod-precio" step="0.01" required class="stock-input" style="width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label>ID Categoría:</label>
+                    <input type="number" id="prod-categoria" required class="stock-input" style="width: 100%;" placeholder="Ej: 1, 2, 3...">
+                </div>
+                <div class="form-group">
+                    <label>Ruta Imagen:</label>
+                    <input type="text" id="prod-imagen" value="./img/abrigos/01.jpg" class="stock-input" style="width: 100%;">
+                </div>
+                <button type="submit" class="btn-save" style="width: 100%; margin-top: 1rem;">Crear Producto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
